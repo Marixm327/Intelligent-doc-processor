@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Intelligent Document Processing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 40px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 8px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        pre {
+            background: #f1f1f1;
+            padding: 15px;
+            overflow-x: auto;
+        }
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Intelligent Document Processing System</h2>
+
+    <input type="file" id="fileInput" />
+    <br><br>
+
+    <button onclick="upload()">Process Document</button>
+
+    <!-- CSV Export Button (NO JS NEEDED) -->
+    <br>
+    <a href="http://127.0.0.1:8000/export-csv" download>
+        <button>Export Results as CSV</button>
+    </a>
+
+    <h3>Result</h3>
+    <pre id="output"></pre>
+</div>
+
+<script>
+async function upload() {
+    const fileInput = document.getElementById("fileInput");
+    const output = document.getElementById("output");
+
+    if (!fileInput.files.length) {
+        alert("Please select a file");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", fileInput.files[0]);
+
+    output.textContent = "Processing...";
+
+    try {
+        const response = await fetch("http://127.0.0.1:8000/process-document", {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+        output.textContent = JSON.stringify(result, null, 2);
+    } catch (error) {
+        output.textContent = "Error processing document";
+        console.error(error);
+    }
+}
+</script>
+
+</body>
+</html>

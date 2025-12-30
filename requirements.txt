@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+easyocr
+opencv-python
+numpy
+scikit-learn
+joblib
+rapidfuzz
+pillow
+python-multipart
